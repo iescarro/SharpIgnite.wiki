@@ -76,6 +76,45 @@ public class News : Model<News>
 }
 ```
 
+## Validations
+
+```c#
+public class User : Model<User>
+{
+    [Required]
+    public string Name { get; set; }
+}
+```
+
+## Migrations
+
+```c#
+public class _CreatePerson : Migration
+{
+    public _CreatePerson() : base("E96DF9E3-753F-4AF3-BF72-550209EBC8E2")
+    {
+    }
+
+    public override void Up()
+    {
+        CreateTable("Person",
+            Column("PersonID", DbType.Int32, true, true),
+            Column("Name"),
+            Column("Address"),
+            Column("Age"));
+    }
+
+    public override void Down()
+    {
+        DropTable("Person");
+    }
+}
+```
+
+### Adding Columns
+
+
+
 ## Views
 
 ## Controllers
