@@ -36,6 +36,18 @@ foreach (var n in news) {
 }
 ```
 
+```c#
+news = News.Where(new { Category = "Science" })
+    .OrderBy("Date", "DESC")
+    .Result<News>();
+```
+
+```c#
+news = News.Limit(3)
+    .OrderBy("Date", "DESC")
+    .Result<News>();
+```
+
 ### Update
 
 ```c#
